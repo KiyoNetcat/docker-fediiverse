@@ -1,0 +1,25 @@
+services:
+  server:
+    #image: fediiverse:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fediiverse-server
+    restart: unless-stopped
+    volumes:
+      - "./data:/data"
+      - "./log:/var/log/nginx/fediiverse/"
+    environment:
+      FEDIIVERSE_ROOT_PATH: "/data"
+    ports:
+      - 443:443
+      - 127.0.0.1:19827:19827
+  nginx:
+    image: nginx:1.29
+    container_name: fediiverse-nginx
+    restart: unless-stopped
+    network_mode: "service:server"
+    volumes:
+      - "./data/nginx:/etc/nginx"
+      - "./data/certificates:/etc/certificates"
+      - "./log:/var/log/nginx/fediiverse/"
