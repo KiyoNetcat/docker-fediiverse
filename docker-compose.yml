@@ -12,8 +12,9 @@ services:
     environment:
       FEDIIVERSE_ROOT_PATH: "/data"
     ports:
-      - 443:443
-      - 127.0.0.1:19827:19827
+      - 443:443 # put in front of your reverse proxy
+      - 127.0.0.1:8080:80 # forward your domain to this on your HTTP port in your reverse proxy
+      - 127.0.0.1:19827:19827 # forward your domain to this on your HTTPS port in your reverse proxy 
   nginx:
     image: nginx:1.29
     container_name: fediiverse-nginx
