@@ -17,6 +17,8 @@ RUN . .venv/bin/activate && \
 
 COPY start.sh /start
 COPY setup.sh /setup
+COPY build-nginx-configuration.sh /build-nginx-configuration
+COPY refresh-secrets.sh /refresh-secrets
 
 ENV FEDIIVERSE_ROOT_PATH=/data
 
